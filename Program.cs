@@ -14,6 +14,7 @@ namespace Projeto_Calculadora
             int operacao = 0;
             do
             {
+                Console.Clear();
                 Console.WriteLine("======================Calculadora======================");
                 Console.WriteLine("Qual operação deseja realizar?");
                 Console.WriteLine("1 - Adição");
@@ -23,55 +24,46 @@ namespace Projeto_Calculadora
                 Console.WriteLine("=======================================================");
                 Console.WriteLine("Digite a operação desejada: ");
                 sucesso = int.TryParse(Console.ReadLine(), out operacao);
-                if (!sucesso)
+                if (!sucesso || operacao < 1 || operacao > 4)
                 {
                     Console.WriteLine("Operação inválida");
                 }
-            } while (!sucesso);
-
-            switch (operacao)
+            } while (!sucesso || operacao < 1 || operacao > 4);
+            double PrimeiroNumero = 0;
+            double SegundoNumero = 0;
+            do
             {
-                case 1:
-                    Console.WriteLine("Adição");
-                    break;
-                case 2:
-                    Console.WriteLine("Subtração");
-                    break;
-                case 3:
-                    Console.WriteLine("Multiplicação");
-                    break;
-                case 4:
-                    Console.WriteLine("Divisão");
-                    break;
-                default:
-                    Console.WriteLine("Operação inválida");
-                    break;
-            }
             Console.WriteLine("Digite o primeiro número: ");
-            sucesso = double.TryParse(Console.ReadLine(), out double PrimeiroNumero);  
+            sucesso = double.TryParse(Console.ReadLine(), out PrimeiroNumero);  
             if(!sucesso)
             {
                 Console.WriteLine("Número inválido");
             }
-            Console.WriteLine("Digite o segundo número: ");
-            sucesso = double.TryParse(Console.ReadLine(), out double SegundoNumero);
-            if(!sucesso)
+            } while (!sucesso);
+            
+            do
             {
-                Console.WriteLine("Número inválido");
-            }
-            if(operacao == 1)
+                Console.WriteLine("Digite o segundo número: ");
+                sucesso = double.TryParse(Console.ReadLine(), out SegundoNumero);
+                if(!sucesso)
+                {
+                    Console.WriteLine("Número inválido");
+                }
+            } while (!sucesso);
+            Console.WriteLine("\n");
+            if (operacao == 1)
             {
                 Console.WriteLine("A soma de {0} e {1} é {2}", PrimeiroNumero, SegundoNumero, PrimeiroNumero + SegundoNumero);
             }
-            else if(operacao == 2)
+            else if (operacao == 2)
             {
                 Console.WriteLine("A subtração de {0} e {1} é {2}", PrimeiroNumero, SegundoNumero, PrimeiroNumero - SegundoNumero);
             }
-            else if(operacao == 3)
+            else if (operacao == 3)
             {
                 Console.WriteLine("A multiplicação de {0} e {1} é {2}", PrimeiroNumero, SegundoNumero, PrimeiroNumero * SegundoNumero);
             }
-            else if(operacao == 4)
+            else if (operacao == 4)
             {
                 Console.WriteLine("A divisão de {0} e {1} é {2}", PrimeiroNumero, SegundoNumero, PrimeiroNumero / SegundoNumero);
             }
